@@ -57,7 +57,12 @@ function initNav() {
   const sticky = $('[data-sticky-cta]');
   let registrationOpen = false;
   let atRegister = false;
-  const updateBar = () => { sticky.hidden = !registrationOpen || atRegister || !menu.hidden; };
+  let pastHero = false; // the hero has its own CTA; the bar would cover the facts strip there
+  const updateBar = () => { sticky.hidden = !registrationOpen || !pastHero || atRegister || !menu.hidden; };
+  new IntersectionObserver(([entry]) => {
+    pastHero = !entry.isIntersecting;
+    updateBar();
+  }).observe($('#top'));
   document.addEventListener('bootcamp:loaded', ({ detail }) => {
     registrationOpen = detail?.registration?.status === 'open';
     // Only state what the API confirms: the closing date when one is set, otherwise just "open".

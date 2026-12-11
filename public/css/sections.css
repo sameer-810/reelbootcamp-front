@@ -62,6 +62,11 @@
 .hero__ctas { display: flex; gap: .8rem; justify-content: center; align-items: center; flex-wrap: wrap; }
 .hero__ctas .btn--primary { background: linear-gradient(110deg,#ffe28c,#ffcb40); color: #191406; border-radius: 999px; }
 .hero__ctas .btn--ghost { border-radius: 999px; }
+.hero__ctas--stack { flex-direction: column; gap: .55rem; }
+.hero__link { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; padding: 0 .5em; color: #cfc8bb; font-size: .9rem; font-weight: 500; text-decoration: underline; text-decoration-color: #cfc8bb55; text-underline-offset: .3em; transition: color var(--d-micro), text-decoration-color var(--d-micro); }
+.hero__link:hover { color: #f3dba4; text-decoration-color: currentColor; }
+.hero__link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.hero__link .ic { width: 14px; height: 14px; }
 
 /* Facts strip sits on the dark lower edge */
 .hero > .wrap:last-child { position: relative; padding-bottom: clamp(1rem, 2.5vh, 2rem); }
