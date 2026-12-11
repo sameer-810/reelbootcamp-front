@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scene check (dev only)</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:8px;padding:8px}canvas{width:180px;height:320px}</style>
+</head><body>
+<script type="module">
+import { ReelPlayer, TALK_TAKE } from './js/reel-engine.js';
+const reels = [
+  ['city', {}], ['talk', { raw: true }], ['talk', { grade: true, captions: true, cuts: true, framing: true }], ['product', { grade: true }],
+  ['nature', { grade: true }], ['kinetic', {}], ['ai', {}], ['desk', { grade: true }],
+];
+for (const [scene, edit] of reels) {
+  const c = document.createElement('canvas'); document.body.append(c);
+  const p = new ReelPlayer(c, { scene, duration: 12, take: scene === 'talk' ? TALK_TAKE : null, captions: [{ start: 0, end: 4, text: 'Three editing tricks that keep people watching' }] }, edit);
+  p.seek(1.2);
+}
+</script></body></html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>.bg{fill:#09090B}.fg{fill:#FAF9F6}@media (prefers-color-scheme: dark){.bg{fill:#FAF9F6}.fg{fill:#09090B}}</style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <text class="fg" x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" letter-spacing="-1">NF</text>
+  <circle cx="51" cy="13" r="5" fill="#C9A45F"/>
+</svg>

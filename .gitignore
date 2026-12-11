@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+!.env.example
+# dependencies and builds (Vercel builds dist/ itself)
+node_modules/
+dist/
+.vercel/
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
