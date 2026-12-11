@@ -1,9 +1,9 @@
 // Entry point. Every section works without JavaScript (content is in the HTML); this adds behaviour.
+import { initDays } from './days.js';
+import { initHero } from './hero.js';
 import { mountReel } from './reels.js';
 import { $, $$, MOTION, finePointer, formatDate, formatINR, reduced, roving, splitWords } from './ui.js';
-import { initStudio } from './studio.js';
-import { initCompare } from './compare.js';
-import { initHookLab, initFormation, initAI, initTools, initAnalytics, initPeople } from './interactive.js';
+import { initTools, initPeople } from './interactive.js';
 import { initRegister } from './register.js';
 import { loadBootcamp, renderSupport, fillYear } from './site.js';
 
@@ -65,45 +65,75 @@ function initNav() {
 
 /* ---------- process + roadmap tabs ---------- */
 function initTabs() {
-  const ptabs = $$('[data-tabs="process"] [role="tab"]');
-  const fill = $('[data-process-fill]');
-  roving(ptabs, (btn, i) => {
-    $$('#curriculum [role="tabpanel"]').forEach((p) => { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
-    fill.style.transform = `scaleX(${i / (ptabs.length - 1)})`;
-    const panel = $(`#${btn.getAttribute('aria-controls')}`);
-    if (gsap && !reduced()) gsap.fromTo(panel.querySelector('.pstage__text'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: MOTION.base, ease: MOTION.ease });
+  const bar = $('[data-tabs="process"]');
+  const ptabs = $$('[role="tab"]', bar);
+  const fills = ptabs.map((tab) => {
+    const track = document.createElement('span');
+    track.className = 'process__connector';
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    track.append(fill);
+    tab.append(track);
+    return fill;
   });
+  const toggle = $('[data-process-toggle]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = false;
+  let active = 0;
+  let animation;
 
-  const dtabs = $$('[data-days] [role="tab"]');
-  const dfill = $('[data-days-fill]');
-  roving(dtabs, (btn, i) => {
-    $$('[data-days] [role="tabpanel"]').forEach((p) => { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
-    dfill.style.width = `${((i + 1) / dtabs.length) * 100}%`;
-    const panel = $(`#${btn.getAttribute('aria-controls')}`);
-    if (gsap && !reduced()) {
-      gsap.fromTo(panel.querySelector('.day__num'), { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: MOTION.slow, ease: MOTION.ease });
-      gsap.fromTo(panel.querySelectorAll('.day__title, .day__theme, .topics li, .day__meta > div'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: MOTION.base, ease: MOTION.ease, stagger: 0.025 });
-    }
-  });
-}
-
-/* ---------- FAQ accordion with height animation ---------- */
-function initFaq() {
-  for (const d of $$('[data-faq] details')) {
-    const summary = d.querySelector('summary');
-    const body = d.querySelector('.faq__a');
-    summary.addEventListener('click', (e) => {
-      if (reduced() || !body.animate) return;
-      e.preventDefault();
-      if (d.open) {
-        const a = body.animate({ height: [`${body.offsetHeight}px`, '0px'], opacity: [1, 0] }, { duration: 220, easing: 'cubic-bezier(.65,0,.35,1)' });
-        a.onfinish = () => { d.open = false; };
-      } else {
-        d.open = true;
-        body.animate({ height: ['0px', `${body.offsetHeight}px`], opacity: [0, 1] }, { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' });
-      }
-    });
+  function schedule() {
+    if (!animation) return;
+    if (visible && !paused && !document.hidden) {
+      animation.play();
+    } else animation.pause();
   }
+
+  const tabs = roving(ptabs, (btn, i) => {
+    active = i;
+    $$('#curriculum [role="tabpanel"]').forEach((p) => { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
+    ptabs.forEach((tab, index) => tab.classList.toggle('is-complete', index < i));
+    const panel = $(`#${btn.getAttribute('aria-controls')}`);
+    if (bar.scrollWidth > bar.clientWidth) {
+      const left = btn.getBoundingClientRect().left - bar.getBoundingClientRect().left
+        + bar.scrollLeft - (bar.clientWidth - btn.offsetWidth) / 2;
+      bar.scrollTo({ left, behavior: reduced() ? 'instant' : 'smooth' });
+    }
+    if (gsap && !reduced()) gsap.fromTo(panel.querySelector('.pstage__text'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: MOTION.base, ease: MOTION.ease });
+    startConnector();
+  });
+
+  function startConnector() {
+    animation?.cancel();
+    animation = fills[active].animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 6000, easing: 'linear', fill: 'both' },
+    );
+    animation.onfinish = (event) => {
+      if (event.target === animation) tabs.select((active + 1) % ptabs.length);
+    };
+    schedule();
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.textContent = paused ? 'Play walkthrough' : 'Pause walkthrough';
+    schedule();
+  }
+  toggle.hidden = false;
+  startConnector();
+  setPaused(paused);
+  toggle.addEventListener('click', () => setPaused(!paused));
+  motion.addEventListener('change', () => setPaused(motion.matches));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe($('#curriculum'));
+  document.addEventListener('visibilitychange', schedule);
+
+  // The 5-day roadmap is a story-style player (js/days.js).
+  initDays();
 }
 
 /* ---------- bootcamp facts from the API (only confirmed values are shown) ---------- */
@@ -142,28 +172,13 @@ async function initFacts() {
   const list = $('[data-benefits]');
   list.replaceChildren(...data.benefits.map((b) => Object.assign(document.createElement('li'), { textContent: b })));
 
-  for (const el of $$('[data-faq-fact]')) {
-    const v = values[el.dataset.faqFact];
-    if (v) el.textContent = el.dataset.faqFact === 'learningMode' ? `This batch is ${v.toLowerCase()}.` : `Sessions run ${v}.`;
-  }
-  for (const el of $$('[data-faq-benefit]')) {
-    if (data.benefits.some((b) => b.toLowerCase().includes(el.dataset.faqBenefit))) el.textContent = el.dataset.yes;
-  }
-
   renderSupport(data.support);
 }
 
 /* ---------- motion ---------- */
 function initMotion() {
-  const heroIn = $$('[data-hero-in]');
-  const title = $('#hero-title');
+  // The hero has its own entrance (js/hero.js).
   if (!gsap || reduced()) return;
-  const words = splitWords(title);
-  const tl = gsap.timeline({ defaults: { ease: MOTION.ease } });
-  tl.from(words, { yPercent: 110, duration: MOTION.slow, stagger: 0.06 })
-    .from(heroIn, { y: 20, autoAlpha: 0, duration: MOTION.base, stagger: 0.07 }, 0.1)
-    .from('.reel--hero', { y: 80, autoAlpha: 0, rotate: (i) => [-4, 0, 4][i], duration: 1.2, stagger: 0.12, clearProps: 'transform' }, 0.25)
-    .from('.facts .fact', { autoAlpha: 0, y: 12, duration: MOTION.base, stagger: 0.05 }, 0.7);
 
   // Section headings: masked word reveal
   for (const el of $$('[data-reveal-words]')) {
@@ -171,7 +186,7 @@ function initMotion() {
     gsap.from(w, { yPercent: 110, duration: MOTION.slow, ease: MOTION.ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   }
   // Editorial lists and cards
-  const groups = ['.pain li', '.aud li', '.fcard', '.compare__list li', '.faq__list details', '.tool', '.aiflow__steps li'];
+  const groups = ['.pain li', '.aud li', '.tool'];
   for (const sel of groups) {
     const items = $$(sel);
     if (!items.length) continue;
@@ -186,8 +201,8 @@ function initMotion() {
   for (const sec of $$('.t-light')) {
     gsap.fromTo(sec, { backgroundColor: '#E2DCD0' }, { backgroundColor: '#F4F0E8', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 40%', scrub: true } });
   }
-  // Clip-path reveal for the editor and the dashboard
-  for (const el of $$('.editor, .dash, .day__visual')) {
+  // Clip-path reveal for the roadmap visuals
+  for (const el of $$('.day__visual')) {
     gsap.from(el, { clipPath: 'inset(12% 8% 12% 8% round 20px)', duration: 1.2, ease: MOTION.ease, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   }
 
@@ -201,14 +216,6 @@ function initMotion() {
   });
 
   if (finePointer() && !(navigator.hardwareConcurrency <= 4)) {
-    // Cursor-responsive depth on the hero reels
-    const stage = $('[data-depth]');
-    const layers = $$('[data-depth-layer]', stage).map((el) => ({ el, k: Number(el.dataset.depthLayer), x: gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3.out' }) }));
-    $('.hero').addEventListener('pointermove', (e) => {
-      if (innerWidth < 1024) return;
-      const nx = e.clientX / innerWidth - 0.5; const ny = e.clientY / innerHeight - 0.5;
-      for (const l of layers) { l.x(nx * 26 * l.k); l.y(ny * 18 * l.k); }
-    });
     // Magnetic CTAs
     for (const btn of $$('[data-magnetic]')) {
       const x = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
@@ -223,22 +230,15 @@ function initMotion() {
 
 /* ---------- boot ---------- */
 function boot() {
+  initHero();
   initNav();
   initTabs();
-  initFaq();
   document.fonts?.ready.then(() => $$('[data-reel]').forEach((fig) => {
-    if (fig.closest('[data-hooklab]') || fig.closest('[data-formation]')) return;
     const ghost = fig.classList.contains('reel--ghost');
     const player = mountReel(fig, { controls: !ghost });
     if (ghost) player.draw();
   }));
-  initStudio();
-  initCompare();
-  initHookLab();
-  initFormation();
-  initAI();
   initTools();
-  initAnalytics();
   initPeople();
   initRegister();
   initFacts();

@@ -25,6 +25,7 @@
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/sections.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-intro');</script>
   <script src="/js/config.js"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Course","name":"5-Day Viral Reel Creation Bootcamp","description":"A five-day practical bootcamp covering content strategy, hooks, scriptwriting, smartphone videography, video editing, AI-assisted content creation and publishing strategy for short-form video.","provider":{"@type":"EducationalOrganization","name":"NF Skills","url":"__SITE_URL__/"},"inLanguage":"en","teaches":["Short-form content strategy","Writing hooks","Scriptwriting and storytelling","Smartphone videography","Video editing","Captions and sound design","AI-assisted content creation","Publishing and analytics"]}
@@ -97,9 +98,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#curriculum">Curriculum</a></li>
           <li><a href="#roadmap">5-Day Roadmap</a></li>
-          <li><a href="#experience">Creator Experience</a></li>
           <li><a href="#tools">Tools</a></li>
-          <li><a href="#faqs">FAQs</a></li>
         </ul>
       </nav>
       <a class="btn btn--primary btn--sm nav__cta" href="#register" data-magnetic>Join the Bootcamp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -114,9 +113,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#curriculum">Curriculum</a></li>
           <li><a href="#roadmap">5-Day Roadmap</a></li>
-          <li><a href="#experience">Creator Experience</a></li>
           <li><a href="#tools">Tools</a></li>
-          <li><a href="#faqs">FAQs</a></li>
         </ul>
         <a class="btn btn--primary" href="#register">Join the 5-Day Bootcamp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
@@ -125,46 +122,42 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero t-dark" id="top" aria-labelledby="hero-title">
+    <section class="hero t-dark" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="hero__wall" data-intro="wall">
+        <ul class="hero__track" aria-label="Featured reel thumbnails" data-hero-track>
+          <li class="wall__reel"><img src="/media/hero/reels/4-4m.jpg" alt="Cooking at a street stall, 4.4M views" width="354" height="631"><span class="wall__count" aria-hidden="true">4.4M</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/4-1m.jpg" alt="Serving a plate of biryani, 4.1M views" width="354" height="631"><span class="wall__count" aria-hidden="true">4.1M</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/2-9m.jpg" alt="Tasting street food, 2.9M views" width="354" height="631"><span class="wall__count" aria-hidden="true">2.9M</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/1-7m.jpg" alt="At a pani puri stall, 1.7M views" width="354" height="631"><span class="wall__count" aria-hidden="true">1.7M</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/1-3m.jpg" alt="At the grill, 1.3M views" width="354" height="631"><span class="wall__count" aria-hidden="true">1.3M</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/422k.jpg" alt="Sampling a plate of street food, 422K views" width="354" height="631"><span class="wall__count" aria-hidden="true">422K</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/377k.jpg" alt="Taking a phone call, 377K views" width="354" height="631"><span class="wall__count" aria-hidden="true">377K</span></li>
+          <li class="wall__reel"><img src="/media/hero/reels/180k.jpg" alt="Choosing a watermelon, 180K views" width="354" height="631"><span class="wall__count" aria-hidden="true">180K</span></li>
+        </ul>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__grain" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow" data-hero-in><span class="rec-dot" aria-hidden="true"></span>NF Skills presents</p>
-          <p class="hero__program" data-hero-in>5-Day Viral Reel Creation Bootcamp</p>
-          <h1 class="hero__title" id="hero-title" data-split>
-            <span class="line">Don't Just Follow Trends.</span>
-            <span class="line">Create <em class="serif">Them.</em></span>
-          </h1>
-          <p class="hero__sub" data-hero-in>Learn the Art of Creating Scroll-Stopping Reels in 5&nbsp;Days.</p>
-          <p class="hero__desc" data-hero-in>Turn your ideas into engaging short-form videos. Learn how to create powerful hooks, write compelling scripts, shoot professional-looking footage, edit creatively, use AI tools, and understand the strategies behind content that captures attention.</p>
-          <div class="hero__ctas" data-hero-in>
-            <a class="btn btn--primary btn--lg" href="#register" data-magnetic>Join the 5-Day Bootcamp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost btn--lg" href="#roadmap">Explore What You'll Learn <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
-          </div>
-        </div>
 
-        <div class="hero__stage" aria-label="Three example reels: cinematic storytelling, educational and promotional" role="group" data-depth>
-          <span class="frame-corner tl" aria-hidden="true"></span><span class="frame-corner tr" aria-hidden="true"></span>
-          <span class="frame-corner bl" aria-hidden="true"></span><span class="frame-corner br" aria-hidden="true"></span>
-          <figure class="reel reel--hero r1" data-reel="cinematic" data-autoplay data-depth-layer="0.6">
-            <div class="reel__screen"><canvas aria-hidden="true"></canvas></div>
-            <figcaption class="reel__label">Cinematic storytelling</figcaption>
-          </figure>
-          <figure class="reel reel--hero r2" data-reel="educational" data-autoplay data-depth-layer="1">
-            <div class="reel__screen"><canvas aria-hidden="true"></canvas></div>
-            <figcaption class="reel__label">Educational</figcaption>
-          </figure>
-          <figure class="reel reel--hero r3" data-reel="promo" data-autoplay data-depth-layer="0.8">
-            <div class="reel__screen"><canvas aria-hidden="true"></canvas></div>
-            <figcaption class="reel__label">Creative promotion</figcaption>
-          </figure>
-          <p class="hero__note">Illustrative reels, drawn in code for this page</p>
+      <div class="wrap hero__inner">
+        <figure class="hero__person" data-intro="person">
+          <img src="/media/hero/portrait.webp" width="665" height="1000" alt="" fetchpriority="high">
+        </figure>
+        <div class="hero__copy">
+          <p class="hero__program" data-intro="label"><span class="rec-dot" aria-hidden="true"></span>5-Day Reel Creation Bootcamp</p>
+          <h1 class="hero__title" id="hero-title" data-intro="headline">Don't Just Follow Trends. <em>Create Them.</em></h1>
+        </div>
+        <div class="hero__more">
+          <p class="hero__desc" data-intro="description">Learn to turn an idea into a reel with storytelling, editing and AI tools in five days.</p>
+          <div class="hero__ctas" data-intro="ctas">
+            <a class="btn btn--primary btn--lg" href="#register" data-magnetic>Join the Bootcamp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#curriculum">Explore Curriculum <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
         </div>
       </div>
 
       <!-- Information strip: only confirmed facts are shown (filled from the API) -->
       <div class="wrap">
-        <ul class="facts" aria-label="Bootcamp information" data-facts>
+        <ul class="facts" aria-label="Bootcamp information" data-facts data-intro="facts">
           <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-five"/></svg><span class="fact__k">Duration</span><span class="fact__v">5 Days</span></li>
           <li class="fact" data-fact-item="startDate" hidden><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span class="fact__k">Starts</span><span class="fact__v" data-fact="startDate"></span></li>
           <li class="fact" data-fact-item="sessionTimings" hidden><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="fact__k">Sessions</span><span class="fact__v" data-fact="sessionTimings"></span></li>
@@ -225,8 +218,8 @@
           <button role="tab" id="pt-edit" aria-controls="pp-edit" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg><span>Edit</span></button>
           <button role="tab" id="pt-publish" aria-controls="pp-publish" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-publish"/></svg><span>Publish</span></button>
           <button role="tab" id="pt-analyse" aria-controls="pp-analyse" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Analyse</span></button>
-          <span class="process__rail" aria-hidden="true"><span class="process__fill" data-process-fill></span></span>
         </div>
+        <button type="button" class="process__playback" data-process-toggle hidden>Pause walkthrough</button>
         <div class="process__panels">
           <div class="pstage" role="tabpanel" id="pp-idea" aria-labelledby="pt-idea">
             <div class="pstage__text"><span class="pstage__n">01 / 07</span><h3>Idea</h3><p><strong>Purpose:</strong> decide what is worth making and who it is for.</p><p>Strong reels start with a clear idea for a specific audience. A focused idea makes every later decision (the hook, the script, the shots) easier and more consistent.</p></div>
@@ -273,16 +266,18 @@
         </div>
 
         <div class="days" data-days>
-          <div class="days__bar" role="tablist" aria-label="Bootcamp days">
-            <button role="tab" id="dt-1" aria-controls="dp-1" aria-selected="true">Day 01</button>
-            <button role="tab" id="dt-2" aria-controls="dp-2" aria-selected="false" tabindex="-1">Day 02</button>
-            <button role="tab" id="dt-3" aria-controls="dp-3" aria-selected="false" tabindex="-1">Day 03</button>
-            <button role="tab" id="dt-4" aria-controls="dp-4" aria-selected="false" tabindex="-1">Day 04</button>
-            <button role="tab" id="dt-5" aria-controls="dp-5" aria-selected="false" tabindex="-1">Day 05</button>
+          <div class="days__controls">
+            <nav class="days__bar" aria-label="Bootcamp days">
+              <a id="dt-1" href="#dp-1">Day 01</a>
+              <a id="dt-2" href="#dp-2">Day 02</a>
+              <a id="dt-3" href="#dp-3">Day 03</a>
+              <a id="dt-4" href="#dp-4">Day 04</a>
+              <a id="dt-5" href="#dp-5">Day 05</a>
+            </nav>
+            <div class="days__progress" aria-hidden="true"><span data-days-fill></span></div>
           </div>
-          <div class="days__progress" aria-hidden="true"><span data-days-fill></span></div>
 
-          <article class="day" role="tabpanel" id="dp-1" aria-labelledby="dt-1">
+          <article class="day" id="dp-1" aria-labelledby="dt-1">
             <div class="day__text">
               <p class="day__num">01</p>
               <h3 class="day__title">Think Like a Content Creator</h3>
@@ -302,7 +297,7 @@
             </div>
           </article>
 
-          <article class="day" role="tabpanel" id="dp-2" aria-labelledby="dt-2" hidden>
+          <article class="day" id="dp-2" aria-labelledby="dt-2">
             <div class="day__text">
               <p class="day__num">02</p>
               <h3 class="day__title">Script, Story and Shoot</h3>
@@ -321,7 +316,7 @@
             </div>
           </article>
 
-          <article class="day" role="tabpanel" id="dp-3" aria-labelledby="dt-3" hidden>
+          <article class="day" id="dp-3" aria-labelledby="dt-3">
             <div class="day__text">
               <p class="day__num">03</p>
               <h3 class="day__title">Edit Like a Creator</h3>
@@ -342,7 +337,7 @@
             </div>
           </article>
 
-          <article class="day" role="tabpanel" id="dp-4" aria-labelledby="dt-4" hidden>
+          <article class="day" id="dp-4" aria-labelledby="dt-4">
             <div class="day__text">
               <p class="day__num">04</p>
               <h3 class="day__title">Create Smarter With AI</h3>
@@ -361,7 +356,7 @@
             </div>
           </article>
 
-          <article class="day" role="tabpanel" id="dp-5" aria-labelledby="dt-5" hidden>
+          <article class="day" id="dp-5" aria-labelledby="dt-5">
             <div class="day__text">
               <p class="day__num">05</p>
               <h3 class="day__title">Publish, Analyse and Improve</h3>
@@ -383,239 +378,12 @@
       </div>
     </section>
 
-    <!-- ============ HOOK LAB ============ -->
-    <section class="hooklab t-dark" id="experience" aria-labelledby="hooklab-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">04 · Signature experience · The Hook Lab</p>
-          <h2 class="h2" id="hooklab-title" data-reveal-words>The First Few Seconds <em class="serif">Matter.</em></h2>
-        </div>
-        <div class="hooklab__grid" data-hooklab>
-          <div class="hooklab__list" role="radiogroup" aria-label="Hook categories">
-            <button role="radio" aria-checked="true" data-hook="curiosity"><span class="n">01</span>Curiosity</button>
-            <button role="radio" aria-checked="false" tabindex="-1" data-hook="question"><span class="n">02</span>Question</button>
-            <button role="radio" aria-checked="false" tabindex="-1" data-hook="story"><span class="n">03</span>Storytelling</button>
-            <button role="radio" aria-checked="false" tabindex="-1" data-hook="educational"><span class="n">04</span>Educational</button>
-            <button role="radio" aria-checked="false" tabindex="-1" data-hook="problem"><span class="n">05</span>Problem-solving</button>
-          </div>
-          <figure class="reel reel--lab" data-reel="hook">
-            <div class="reel__screen">
-              <canvas aria-hidden="true"></canvas>
-              <p class="hooklab__overlay" aria-live="polite" data-hook-text>Most people make this mistake when creating reels.</p>
-              <span class="hooklab__clock" aria-hidden="true"><i data-hook-clock></i></span>
-            </div>
-            <figcaption class="reel__label">Preview · first 3 seconds</figcaption>
-          </figure>
-          <div class="hooklab__explain" aria-live="polite">
-            <p class="kicker" data-hook-kind>Curiosity hook</p>
-            <h3 class="h3" data-hook-example>"Most people make this mistake when creating reels."</h3>
-            <p data-hook-why>It opens a gap: the viewer learns there is a common mistake but not what it is. Wanting to close that gap can encourage people to keep watching.</p>
-            <p class="muted" data-hook-how>Works best when the reel quickly delivers the answer it promised. A curiosity hook that never pays off feels like clickbait.</p>
-          </div>
-        </div>
-        <p class="honest honest--dark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hooks help earn attention; no single hook guarantees views or virality.</p>
-      </div>
-    </section>
-
-    <!-- ============ EDITING STUDIO ============ -->
-    <section class="studio t-graphite" aria-labelledby="studio-title">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">05 · Reel Editing Studio</p>
-            <h2 class="h2" id="studio-title" data-reveal-words>Experience the <em class="serif">Art</em> of Editing.</h2>
-          </div>
-          <p class="lead">Pick a technique and watch it change the same take. Unmute to hear the difference: room noise in the raw take, sound effects on the cuts, music on the final edit.</p>
-        </div>
-
-        <div class="editor" data-studio>
-          <div class="editor__top">
-            <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="editor__file">creator_take_01.reel</span>
-            <span class="badge">Illustrative demo</span>
-          </div>
-          <div class="editor__body">
-            <div class="editor__tools" role="radiogroup" aria-label="Editing technique">
-              <button role="radio" aria-checked="true" data-tech="raw"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Raw footage</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-tech="cuts"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Jump cuts</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-tech="captions"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg>Animated captions</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-tech="sfx"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg>Sound effects</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-tech="grade"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Colour grading</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-tech="final"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Final edited reel</button>
-            </div>
-            <div class="editor__preview">
-              <div class="reel__screen reel__screen--studio"><canvas aria-label="Editing preview" role="img" data-studio-canvas></canvas></div>
-            </div>
-            <div class="editor__info" aria-live="polite">
-              <p class="kicker" data-tech-name>Raw footage</p>
-              <p data-tech-desc>The take straight from the phone: flat colour, a slightly tilted frame, pauses between sentences and room noise. Everything else is built from this.</p>
-              <ul class="editor__specs" data-tech-specs><li>Duration <b data-dur>0:12</b></li><li>Cuts <b data-cuts>0</b></li></ul>
-            </div>
-          </div>
-          <div class="editor__transport">
-            <button class="icon-btn" type="button" data-studio-play aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-            <button class="icon-btn" type="button" data-studio-mute aria-label="Unmute" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-muted"/></svg></button>
-            <span class="tc" data-studio-tc>00:00 / 00:12</span>
-            <label class="sr-only" for="studio-seek">Seek</label>
-            <input class="seek" id="studio-seek" type="range" min="0" max="1000" value="0" step="1" data-studio-seek>
-          </div>
-          <div class="timeline" data-timeline aria-hidden="true">
-            <div class="timeline__ruler" data-ruler></div>
-            <div class="track" data-track="video"><span class="track__lbl">V1</span><div class="track__lane" data-lane-video></div></div>
-            <div class="track" data-track="captions"><span class="track__lbl">T1</span><div class="track__lane" data-lane-captions></div></div>
-            <div class="track" data-track="music"><span class="track__lbl">A1</span><div class="track__lane" data-lane-music></div></div>
-            <div class="track" data-track="sfx"><span class="track__lbl">A2</span><div class="track__lane" data-lane-sfx></div></div>
-            <span class="timeline__head" data-playhead></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ RAW VS EDITED ============ -->
-    <section class="compare t-dark" aria-labelledby="compare-title">
-      <div class="wrap compare__grid">
-        <div class="compare__copy">
-          <p class="eyebrow">06 · Raw versus edited</p>
-          <h2 class="h2" id="compare-title" data-reveal-words>Same Footage.<br><em class="serif">Different</em> Impact.</h2>
-          <p class="lead">Both sides play the same take at the same moment. Drag the handle, or focus it and use the arrow keys.</p>
-          <ul class="compare__list">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span><b>Colour grading</b> lifts flat phone colour into a consistent mood.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg><span><b>Animated captions</b> make it watchable with the sound off.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span><b>Framing</b> is straightened and tightened on the speaker.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg><span><b>Editing pace</b>: pauses are covered with B-roll instead of dead air.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Audio</b>: room noise replaced by music and sound effects.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span><b>Visual effects</b>: grain and vignette add a finished texture.</span></li>
-          </ul>
-        </div>
-        <div class="compare__stage">
-          <div class="compare__frame" data-compare>
-            <canvas aria-hidden="true" data-compare-canvas></canvas>
-            <span class="compare__tag l">Edited</span><span class="compare__tag r">Raw</span>
-            <div class="compare__handle" role="slider" tabindex="0" aria-label="Comparison position: edited on the left, raw on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% edited" data-compare-handle><span aria-hidden="true"></span></div>
-          </div>
-          <div class="compare__controls">
-            <button class="icon-btn" type="button" data-compare-play aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-            <div class="seg" role="radiogroup" aria-label="Which audio to hear">
-              <button role="radio" aria-checked="true" data-compare-audio="off">Muted</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-compare-audio="raw">Raw audio</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-compare-audio="edited">Edited audio</button>
-            </div>
-          </div>
-          <p class="muted small">Illustrative footage drawn in code. No engagement results are implied.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SCROLL-CONTROLLED REEL FORMATION ============ -->
-    <section class="formation t-dark" aria-labelledby="formation-title" data-formation>
-      <div class="formation__pin">
-        <div class="wrap formation__grid">
-          <div class="formation__copy">
-            <p class="eyebrow">07 · From idea to reel</p>
-            <h2 class="h2" id="formation-title">Watch an Idea <em class="serif">Become</em> a Reel.</h2>
-            <ol class="formation__steps" data-formation-steps>
-              <li><span>01</span>Idea generation</li>
-              <li><span>02</span>Hook creation</li>
-              <li><span>03</span>Scriptwriting</li>
-              <li><span>04</span>Recording</li>
-              <li><span>05</span>Editing</li>
-              <li><span>06</span>Captions and audio</li>
-              <li><span>07</span>Final reel</li>
-            </ol>
-          </div>
-          <div class="formation__stage" aria-hidden="true">
-            <div class="fm fm-notes"><span>quick breakfast ideas</span><span>for busy students</span><span>under 5 minutes?</span><span>no cooking skills</span></div>
-            <div class="fm fm-hook">"Breakfast in <em>90 seconds</em>. No stove."</div>
-            <div class="fm fm-script"><p><b>HOOK</b> Breakfast in 90 seconds…</p><p><b>STEP 1</b> Oats + milk + fruit</p><p><b>STEP 2</b> Overnight in a jar</p><p><b>CTA</b> Save this for exam week</p></div>
-            <div class="fm fm-board"><i>01</i><i>02</i><i>03</i><i>04</i></div>
-            <div class="fm fm-phone">
-              <div class="reel__screen"><canvas data-formation-canvas></canvas></div>
-              <span class="fm-rec">● REC</span>
-            </div>
-            <div class="fm fm-timeline"><span class="v"><i></i><i></i><i></i><i></i></span><span class="c"><i></i><i></i><i></i></span><span class="a"></span></div>
-            <div class="fm fm-final">Ready to publish</div>
-          </div>
-        </div>
-      </div>
-      <!-- Simplified version for small screens and reduced motion -->
-      <ol class="formation__static wrap">
-        <li><b>01 Idea generation</b> Brainstorm notes: "quick breakfast ideas for busy students".</li>
-        <li><b>02 Hook creation</b> "Breakfast in 90 seconds. No stove."</li>
-        <li><b>03 Scriptwriting</b> Hook, two steps and a call to action, written before recording.</li>
-        <li><b>04 Recording</b> The storyboard becomes footage recorded on a phone.</li>
-        <li><b>05 Editing</b> Clips are trimmed and arranged on a timeline.</li>
-        <li><b>06 Captions and audio</b> Animated captions, music and sound effects are added.</li>
-        <li><b>07 Final reel</b> A graded, captioned vertical reel, ready to publish.</li>
-      </ol>
-    </section>
-
-    <!-- ============ FORMAT SHOWCASE ============ -->
-    <section class="formats t-light" aria-labelledby="formats-title">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">08 · Content formats</p>
-            <h2 class="h2" id="formats-title" data-reveal-words>Find Your <em class="serif">Content Style.</em></h2>
-          </div>
-          <p class="lead">Eight formats you will explore. Press play on any preview; only the one you play runs.</p>
-        </div>
-        <div class="formats__grid" data-formats>
-          <article class="fcard" data-format="educational"><figure class="reel reel--card" data-reel="f-educational"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Educational reels</h3><p>Teach one useful idea quickly and clearly.</p><p class="fcard__use"><b>Use case:</b> tips, tutorials, explainers.</p><ul class="chips"><li>Scripting</li><li>Captions</li><li>Pacing</li></ul></div></article>
-          <article class="fcard" data-format="cinematic"><figure class="reel reel--card" data-reel="f-cinematic"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Cinematic reels</h3><p>Mood-led visuals that make people feel something.</p><p class="fcard__use"><b>Use case:</b> travel, city, lifestyle.</p><ul class="chips"><li>Composition</li><li>Colour grading</li><li>Music</li></ul></div></article>
-          <article class="fcard" data-format="talking"><figure class="reel reel--card" data-reel="f-talking"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Talking-head reels</h3><p>You, on camera, speaking directly to your audience.</p><p class="fcard__use"><b>Use case:</b> opinions, advice, personal brand.</p><ul class="chips"><li>Framing</li><li>Audio</li><li>Jump cuts</li></ul></div></article>
-          <article class="fcard" data-format="product"><figure class="reel reel--card" data-reel="f-product"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Product reels</h3><p>Show a product's details, use and feel.</p><p class="fcard__use"><b>Use case:</b> small businesses, launches, reviews.</p><ul class="chips"><li>Lighting</li><li>Close-ups</li><li>Motion</li></ul></div></article>
-          <article class="fcard" data-format="story"><figure class="reel reel--card" data-reel="f-story"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Storytelling reels</h3><p>A beginning, a turn and an ending in under a minute.</p><p class="fcard__use"><b>Use case:</b> journeys, behind the scenes.</p><ul class="chips"><li>Story structure</li><li>Voiceover</li><li>B-roll</li></ul></div></article>
-          <article class="fcard" data-format="promo"><figure class="reel reel--card" data-reel="f-promo"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Promotional reels</h3><p>Bold, fast messages built around one offer.</p><p class="fcard__use"><b>Use case:</b> offers, events, announcements.</p><ul class="chips"><li>Kinetic type</li><li>Rhythm</li><li>Clear CTA</li></ul></div></article>
-          <article class="fcard" data-format="ai"><figure class="reel reel--card" data-reel="f-ai"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>AI-assisted reels</h3><p>AI helps with ideas, scripts, visuals or voice.</p><p class="fcard__use"><b>Use case:</b> concept visuals, faster production.</p><ul class="chips"><li>Prompting</li><li>AI visuals</li><li>Disclosure</li></ul></div></article>
-          <article class="fcard" data-format="faceless"><figure class="reel reel--card" data-reel="f-faceless"><div class="reel__screen"><canvas aria-hidden="true"></canvas></div></figure><div class="fcard__body"><h3>Faceless content</h3><p>Hands, screens, text and voice instead of a face.</p><p class="fcard__use"><b>Use case:</b> study, recipes, how-tos.</p><ul class="chips"><li>Top-down shots</li><li>On-screen text</li><li>Voiceover</li></ul></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ AI ============ -->
-    <section class="ai t-dark" aria-labelledby="ai-title">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">09 · AI-powered content creation</p>
-            <h2 class="h2" id="ai-title" data-reveal-words>Your Creativity.<br><em class="serif">Powered</em> by AI.</h2>
-          </div>
-          <p class="lead">Choose a sample idea to see how AI can help at each step. You stay the creator: AI drafts, you decide.</p>
-        </div>
-        <div class="aiflow" data-ai>
-          <div class="aiflow__input">
-            <p class="kicker" id="ai-idea-label">Pick a sample idea</p>
-            <div class="seg seg--wrap" role="radiogroup" aria-labelledby="ai-idea-label">
-              <button role="radio" aria-checked="true" data-idea="bakery">Home bakery launch</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-idea="study">Study tips for exams</button>
-              <button role="radio" aria-checked="false" tabindex="-1" data-idea="travel">Weekend trip on a budget</button>
-            </div>
-            <button class="btn btn--primary" type="button" data-ai-run>Show the workflow <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></button>
-            <p class="badge badge--line">Illustrative demo · pre-written examples · no AI service is called</p>
-          </div>
-          <ol class="aiflow__steps" aria-live="polite" data-ai-steps>
-            <li data-step="concepts"><span class="aiflow__k">Content concepts</span><p data-out></p></li>
-            <li data-step="hooks"><span class="aiflow__k">Reel hooks</span><p data-out></p></li>
-            <li data-step="script"><span class="aiflow__k">Script</span><p data-out></p></li>
-            <li data-step="storyboard"><span class="aiflow__k">Storyboard</span><p data-out></p></li>
-            <li data-step="captions"><span class="aiflow__k">Captions</span><p data-out></p></li>
-            <li data-step="visuals"><span class="aiflow__k">Visual concept</span><p data-out></p></li>
-            <li data-step="voiceover"><span class="aiflow__k">Voiceover script</span><p data-out></p></li>
-          </ol>
-        </div>
-        <ul class="aitools" aria-label="Example AI tools">
-          <li>ChatGPT</li><li>Canva</li><li>Google Flow</li><li>Adobe Express</li><li>and other relevant tools</li>
-        </ul>
-        <p class="muted small">Use AI responsibly: check facts, respect copyright and likeness, and disclose AI-generated content where platforms require it.</p>
-      </div>
-    </section>
-
     <!-- ============ TOOLS ============ -->
     <section class="tools t-light" id="tools" aria-labelledby="tools-title">
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow">10 · Tools and platforms</p>
+            <p class="eyebrow">04 · Tools and platforms</p>
             <h2 class="h2" id="tools-title" data-reveal-words>Master the Tools Behind <em class="serif">Great Content.</em></h2>
           </div>
           <p class="lead">Filter by what you are doing. You will learn workflows that work on a phone and on a laptop.</p>
@@ -647,47 +415,11 @@
       </div>
     </section>
 
-    <!-- ============ ANALYTICS ============ -->
-    <section class="analytics t-dark" aria-labelledby="analytics-title">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">11 · Reel analytics</p>
-            <h2 class="h2" id="analytics-title" data-reveal-words>Create. Measure. <em class="serif">Improve.</em></h2>
-          </div>
-          <p class="lead">Select a metric to see what it means and how creators use it. All numbers here are invented sample data for teaching.</p>
-        </div>
-        <div class="dash" data-dash>
-          <div class="dash__metrics" role="tablist" aria-label="Metrics">
-            <button role="tab" aria-selected="true" id="mt-retention" aria-controls="dash-panel" data-metric="retention"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>Audience retention</span><b>48%</b></button>
-            <button role="tab" aria-selected="false" tabindex="-1" id="mt-watch" aria-controls="dash-panel" data-metric="watch"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Avg. watch time</span><b>11.4s</b></button>
-            <button role="tab" aria-selected="false" tabindex="-1" id="mt-completion" aria-controls="dash-panel" data-metric="completion"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Completion rate</span><b>34%</b></button>
-            <button role="tab" aria-selected="false" tabindex="-1" id="mt-shares" aria-controls="dash-panel" data-metric="shares"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Shares</span><b>212</b></button>
-            <button role="tab" aria-selected="false" tabindex="-1" id="mt-saves" aria-controls="dash-panel" data-metric="saves"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span>Saves</span><b>389</b></button>
-            <button role="tab" aria-selected="false" tabindex="-1" id="mt-engagement" aria-controls="dash-panel" data-metric="engagement"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Engagement</span><b>6.1%</b></button>
-          </div>
-          <div class="dash__panel" role="tabpanel" id="dash-panel" aria-labelledby="mt-retention">
-            <div class="dash__chart">
-              <div class="dash__head"><h3 class="dash__title" data-chart-title>Share of viewers still watching, by second</h3><span class="badge badge--warn">Sample data</span></div>
-              <div class="chart" data-chart></div>
-              <button class="link-btn" type="button" aria-expanded="false" aria-controls="chart-table" data-table-toggle>View as table</button>
-              <div id="chart-table" hidden data-chart-table></div>
-            </div>
-            <div class="dash__explain" aria-live="polite">
-              <p class="kicker" data-metric-name>Audience retention</p>
-              <p data-metric-what>The percentage of viewers still watching at each moment of the reel.</p>
-              <p class="muted" data-metric-use>Look for the steepest drops. A sharp fall in the first seconds points to the hook; a dip mid-way often marks a slow section worth cutting.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ AUDIENCE ============ -->
     <section class="audience t-light" aria-labelledby="audience-title">
       <div class="wrap audience__grid">
         <div class="audience__intro">
-          <p class="eyebrow">12 · Who should join</p>
+          <p class="eyebrow">05 · Who should join</p>
           <h2 class="h2" id="audience-title" data-reveal-words>You Don't Need to Be an <em class="serif">Influencer</em> to Start.</h2>
           <p class="lead">If you have ideas and a phone, you can learn to turn them into reels. Here is what reel creation can offer different people.</p>
         </div>
@@ -711,7 +443,7 @@
     <section class="create t-dark" aria-labelledby="create-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">13 · What participants will create</p>
+          <p class="eyebrow">06 · What participants will create</p>
           <h2 class="h2" id="create-title" data-reveal-words>Five Days.<br>One Complete <em class="serif">Creative Journey.</em></h2>
         </div>
       </div>
@@ -733,7 +465,7 @@
     <!-- ============ VISION ============ -->
     <section class="vision t-light" aria-labelledby="vision-title">
       <div class="wrap vision__grid">
-        <p class="eyebrow">14 · Our vision</p>
+        <p class="eyebrow">07 · Our vision</p>
         <h2 class="vision__title" id="vision-title" data-reveal-words>Empowering the <em class="serif">Next Generation</em> of Creators.</h2>
         <div class="vision__body">
           <p>At NF Skills, we believe creativity becomes more powerful when combined with practical digital skills. Our Reel Creation Bootcamp aims to help aspiring creators transform their ideas into meaningful content by developing storytelling, editing, technical skills, and creative confidence.</p>
@@ -866,39 +598,6 @@
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="faq t-light" id="faqs" aria-labelledby="faq-title">
-      <div class="wrap faq__grid">
-        <div>
-          <p class="eyebrow">FAQs</p>
-          <h2 class="h2" id="faq-title" data-reveal-words>Questions, <em class="serif">Answered.</em></h2>
-          <p class="lead">Can't find your answer? <a href="/contact">Contact us</a>.</p>
-        </div>
-        <div class="faq__list" data-faq>
-          <details><summary>What is the 5-Day Viral Reel Creation Bootcamp?</summary><div class="faq__a"><p>A five-day practical program by NF Skills that takes you through the full short-form video process: ideas and hooks, scripting and shooting, editing, AI-assisted creation, and publishing with analytics.</p></div></details>
-          <details><summary>Who can join this bootcamp?</summary><div class="faq__a"><p>Students, beginners, aspiring creators, freelancers, business owners, marketers and professionals: anyone who wants to create better short-form video.</p></div></details>
-          <details><summary>Do I need previous video editing experience?</summary><div class="faq__a"><p>No. The bootcamp starts from the fundamentals and builds up day by day.</p></div></details>
-          <details><summary>Can I create reels using only my smartphone?</summary><div class="faq__a"><p>Yes. Day 02 focuses on smartphone videography, and the editing techniques can be practised with mobile editing apps.</p></div></details>
-          <details><summary>Do I need professional camera equipment?</summary><div class="faq__a"><p>No. A smartphone is enough. You will learn how to get the most from light, framing and audio with what you already have.</p></div></details>
-          <details><summary>What will I learn during the five days?</summary><div class="faq__a"><p>Day 01 content strategy and hooks; Day 02 scripting, storytelling and shooting; Day 03 editing, captions and sound; Day 04 AI tools, trends and formats; Day 05 publishing, analytics and your final reel. See the <a href="#roadmap">5-day roadmap</a> for every topic.</p></div></details>
-          <details><summary>Which editing tools will be covered?</summary><div class="faq__a"><p>The tools section lists the platforms and editors the workflows are built around. The exact tool list for each batch will be confirmed before the bootcamp starts.</p></div></details>
-          <details><summary>Will AI tools be covered?</summary><div class="faq__a"><p>Yes. Day 04 covers AI-assisted brainstorming, scripting, captions, storyboards, visuals and voiceovers, and how to use AI responsibly.</p></div></details>
-          <details><summary>Will I learn scriptwriting and storytelling?</summary><div class="faq__a"><p>Yes. Day 02 covers script structure, introductions, storytelling techniques and calls to action.</p></div></details>
-          <details><summary>Will I create my own reel?</summary><div class="faq__a"><p>Yes. You record footage on Day 02, edit it on Day 03, and complete a final reel project on Day 05.</p></div></details>
-          <details><summary>Is the bootcamp online or offline?</summary><div class="faq__a"><p data-faq-fact="learningMode" data-pending="The learning mode for the next batch will be announced on this page before registration opens.">The learning mode for the next batch will be announced on this page before registration opens.</p></div></details>
-          <details><summary>What are the session timings?</summary><div class="faq__a"><p data-faq-fact="sessionTimings" data-pending="Session timings will be announced on this page before registration opens.">Session timings will be announced on this page before registration opens.</p></div></details>
-          <details><summary>Will recordings be available?</summary><div class="faq__a"><p data-faq-benefit="recording" data-yes="Yes. Session recordings are included for this batch." data-pending="This will be confirmed in the program summary before registration opens. Anything included appears under &quot;Included&quot; in the registration section.">This will be confirmed in the program summary before registration opens. Anything included appears under "Included" in the registration section.</p></div></details>
-          <details><summary>Will I receive a certificate?</summary><div class="faq__a"><p data-faq-benefit="certificate" data-yes="Yes. A completion certificate is included for this batch." data-pending="This will be confirmed in the program summary before registration opens. Anything included appears under &quot;Included&quot; in the registration section.">This will be confirmed in the program summary before registration opens. Anything included appears under "Included" in the registration section.</p></div></details>
-          <details><summary>How can I register?</summary><div class="faq__a"><p>Fill in the <a href="#register">registration form</a>, then complete the payment in Razorpay's secure checkout. Your seat is confirmed once the payment is verified.</p></div></details>
-          <details><summary>Which payment methods are supported?</summary><div class="faq__a"><p>Eligible UPI apps, debit and credit cards, net banking and supported wallets, through Razorpay.</p></div></details>
-          <details><summary>What happens if my payment fails?</summary><div class="faq__a"><p>You are not registered and can try again with the same details; your information stays in the form. If money left your account but you saw no confirmation, wait a few minutes and use <a href="/success#find">Find my registration</a> with your Razorpay payment ID. Delayed payments are confirmed automatically once the bank completes them.</p></div></details>
-          <details><summary>Can I download my payment invoice?</summary><div class="faq__a"><p>Yes. Once your payment is verified, download it from the confirmation page. Later, use <a href="/success#find">Find my registration</a> with your payment ID and mobile number.</p></div></details>
-          <details><summary>What is the cancellation and refund policy?</summary><div class="faq__a"><p>See the <a href="/refund">Cancellation and Refund Policy</a>. It will be finalised and published before payments open.</p></div></details>
-          <details><summary>Does the bootcamp guarantee viral results?</summary><div class="faq__a"><p>No. Nobody can honestly guarantee virality, views, followers or income. The bootcamp teaches skills and strategies that may improve the quality, engagement and discoverability of your content.</p></div></details>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ FINAL CTA ============ -->
     <section class="final t-dark" aria-labelledby="final-title">
       <div class="final__reels" aria-hidden="true" data-final-reels>
@@ -928,7 +627,7 @@
       </div>
       <nav aria-label="Footer">
         <p class="kicker">Explore</p>
-        <ul><li><a href="/#about">About</a></li><li><a href="/#roadmap">5-Day Roadmap</a></li><li><a href="/#experience">Creator Experience</a></li><li><a href="/#tools">Tools</a></li><li><a href="/#faqs">FAQs</a></li><li><a href="/#register">Register</a></li></ul>
+        <ul><li><a href="/#about">About</a></li><li><a href="/#roadmap">5-Day Roadmap</a></li><li><a href="/#tools">Tools</a></li><li><a href="/#register">Register</a></li></ul>
       </nav>
       <nav aria-label="Legal">
         <p class="kicker">Policies</p>
