@@ -472,14 +472,6 @@
 .filmstrip__track h3 { font-size: clamp(1.15rem, 1rem + .5vw, 1.45rem); letter-spacing: -0.02em; }
 @media (max-width: 899px) { .filmstrip { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .filmstrip__track li { scroll-snap-align: start; } }
 
-/* ---------- vision ---------- */
-.vision__grid { display: grid; gap: 2rem 5rem; }
-@media (min-width: 1000px) { .vision__grid { grid-template-columns: 1.3fr 1fr; } .vision__grid .eyebrow { grid-column: 1 / -1; margin-bottom: 0; } }
-.vision__title { font-size: clamp(2.6rem, 1.4rem + 5vw, 6.2rem); font-weight: 600; line-height: .98; letter-spacing: -0.045em; }
-.vision__title .serif { color: var(--gold-ink); }
-.vision__body { align-self: end; font-size: var(--t-lead); color: var(--slate); }
-.vision__body p:first-child::first-letter { float: left; margin: .02em .1em 0 0; font: italic 500 4.2em/.8 var(--f-serif); color: var(--ink); }
-
 /* ---------- people / work (data-driven) ---------- */
 .people__grid, .work__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin-top: 3rem; }
 .person img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 14px; margin-bottom: 1rem; }
