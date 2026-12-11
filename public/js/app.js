@@ -54,13 +54,24 @@ function initNav() {
   }, { rootMargin: '-45% 0px -50% 0px' });
   targets.forEach((t) => io.observe(t));
 
-  // Compact sticky CTA on phones: visible after the hero, hidden while the registration form is on screen.
   const sticky = $('[data-sticky-cta]');
-  let pastHero = false; let atRegister = false;
-  const update = () => sticky.classList.toggle('is-visible', pastHero && !atRegister);
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe($('#top'));
-  new IntersectionObserver(([e]) => { atRegister = e.isIntersecting; update(); }, { rootMargin: '0px 0px -20% 0px' }).observe($('#register'));
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { atRegister = true; update(); } }).observe($('.footer'));
+  let registrationOpen = false;
+  let atRegister = false;
+  const updateBar = () => { sticky.hidden = !registrationOpen || atRegister || !menu.hidden; };
+  document.addEventListener('bootcamp:loaded', ({ detail }) => {
+    registrationOpen = detail?.registration?.status === 'open';
+    // Only state what the API confirms: the closing date when one is set, otherwise just "open".
+    const closes = detail?.registration?.closesAt && new Date(detail.registration.closesAt);
+    $('[data-sticky-note]', sticky).textContent = closes && !Number.isNaN(+closes)
+      ? `Registration closes ${closes.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })}`
+      : 'Registration open';
+    updateBar();
+  });
+  new IntersectionObserver(([entry]) => {
+    atRegister = entry.isIntersecting;
+    updateBar();
+  }).observe($('#register'));
+  new MutationObserver(updateBar).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
 }
 
 /* ---------- process + roadmap tabs ---------- */
