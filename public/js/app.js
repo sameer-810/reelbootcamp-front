@@ -3,7 +3,7 @@ import { initDays } from './days.js';
 import { initHero } from './hero.js';
 import { mountReel } from './reels.js';
 import { $, $$, MOTION, finePointer, formatDate, formatINR, reduced, roving, splitWords } from './ui.js';
-import { initTools, initPeople } from './interactive.js';
+import { initPeople } from './interactive.js';
 import { initRegister } from './register.js';
 import { loadBootcamp, renderSupport, fillYear } from './site.js';
 
@@ -186,7 +186,7 @@ function initMotion() {
     gsap.from(w, { yPercent: 110, duration: MOTION.slow, ease: MOTION.ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   }
   // Editorial lists and cards
-  const groups = ['.pain li', '.aud li', '.tool'];
+  const groups = ['.pain li', '.aud li'];
   for (const sel of groups) {
     const items = $$(sel);
     if (!items.length) continue;
@@ -238,7 +238,6 @@ function boot() {
     const player = mountReel(fig, { controls: !ghost });
     if (ghost) player.draw();
   }));
-  initTools();
   initPeople();
   initRegister();
   initFacts();
