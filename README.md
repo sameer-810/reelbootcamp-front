@@ -38,7 +38,7 @@ Program facts are **not** set here. Dates, fee, timings, mode, benefits and supp
 ## Pages
 
 - `/`: the landing page
-- `/success`: confirmation, invoice, WhatsApp link and "Find my registration"
+- `/success`: confirmation, invoice, joining instructions and "Find my registration"
 - `/privacy`, `/terms`, `/refund`, `/contact`
 - `404.html`
 

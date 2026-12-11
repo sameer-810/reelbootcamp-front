@@ -47,9 +47,7 @@ function renderConfirmed(d, access) {
     $(`[data-row="${k}"]`).hidden = !v;
   }
   const join = d.joining || {};
-  const wa = $('[data-whatsapp]');
-  if (join.groupUrl && /^https:\/\//.test(join.groupUrl)) { wa.href = join.groupUrl; wa.hidden = false; }
-  $('[data-whatsapp-pending]').hidden = Boolean(join.groupUrl);
+  $('[data-joining-pending]').hidden = Boolean(join.instructions);
   const instr = $('[data-field="joiningInstructions"]');
   instr.textContent = join.instructions || '';
   instr.hidden = !join.instructions;
