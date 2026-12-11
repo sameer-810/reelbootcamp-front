@@ -33,7 +33,7 @@ Program facts are **not** set here. Dates, fee, timings, mode, benefits and supp
 | Instructors | `public/data/instructors.json`: an array of `{ "name", "designation", "experience", "expertise": [], "photo", "links": [{ "label", "href" }] }`. Photos go in `public/assets/instructors/`. Set `"active": false` to hide one person. The section stays hidden while the array is empty |
 | Student work | `public/data/student-work.json`: `{ "name", "video": "/media/…", "poster", "testimonial", "verifiedResult" }`. Use real work, with the creator's permission |
 | Real reels | Add `data-src="/media/<file>.mp4"` to a `<figure class="reel">`. The player switches from the drawn demo to the video |
-| Legal pages | `privacy.html`, `terms.html` and `refund.html` are **drafts**. Replace the "to be confirmed" sections once NF Skills approves the wording, then remove the draft banner |
+| Legal pages | `privacy.html`, `terms.html` and `refund.html`. Each shows a "Last updated" date: change it whenever the wording changes. Refund rules are business decisions; keep them in step with what NF Skills actually offers. Have a lawyer review the text if possible |
 
 ## Pages
 
