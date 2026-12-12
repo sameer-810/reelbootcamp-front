@@ -218,7 +218,7 @@ section { position: relative; padding-block: var(--section-y); }
 .field-row { display: grid; gap: 0 1rem; align-items: start; }
 @media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } .field-row--3 { grid-template-columns: 1fr 1fr 1fr; } }
 @media (min-width: 640px) and (max-width: 900px) { .field-row--3 { grid-template-columns: 1fr; } }
-.consents { border: 0; padding: 0; margin: .5rem 0 1.25rem; display: grid; gap: .6rem; }
+.form__legal { margin: .5rem 0 1.25rem; font-size: .9rem; line-height: 1.5; }
 .check { display: grid; grid-template-columns: 22px 1fr; gap: .75rem; align-items: start; font-size: .9rem; line-height: 1.5; }
 .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--gold); }
 

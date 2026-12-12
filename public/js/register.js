@@ -15,8 +15,6 @@ function validate(v) {
   if (!EMAIL.test(v.email.trim())) e.email = 'Enter a valid email address, like name@example.com.';
   const phone = v.phone.replace(/[\s()-]/g, '').replace(/^(\+?91|0)(?=\d{10}$)/, '');
   if (!/^[6-9]\d{9}$/.test(phone)) e.phone = 'Enter a valid 10-digit Indian mobile number.';
-  if (!v.acceptTerms) e.acceptTerms = 'Please accept the terms and conditions to continue.';
-  if (!v.acknowledgePrivacy) e.acknowledgePrivacy = 'Please confirm you have read the privacy policy.';
   return e;
 }
 
@@ -44,8 +42,8 @@ export function initRegister() {
 
   const values = () => ({
     name: form.name.value, email: form.email.value, phone: form.phone.value,
-    occupation: form.occupation.value, experience: form.experience.value, reason: form.reason.value,
-    acceptTerms: form.acceptTerms.checked, acknowledgePrivacy: form.acknowledgePrivacy.checked, marketingConsent: form.marketingConsent.checked,
+    // Agreement is given by submitting, per the notice above the pay button.
+    acceptTerms: true, acknowledgePrivacy: true, marketingConsent: false,
   });
   // Restore after a failed/cancelled checkout or a reload.
   try {
