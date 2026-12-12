@@ -39,6 +39,16 @@ function initNav() {
     menu.querySelector('a').focus();
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(false); });
+  // Register buttons jump straight to the form instead of smooth-scrolling through the page.
+  // Bubbles after the menu's handler above, so the menu is closed (and the page unlocked) first.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href="#register"], a[href="/#register"]');
+    const form = $('#register');
+    if (!link || !form || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    form.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (location.hash !== '#register') history.pushState(null, '', '#register');
+  });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) close(); });
   matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches && !menu.hidden) close(false); });
 
