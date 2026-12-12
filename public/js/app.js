@@ -57,12 +57,14 @@ function initNav() {
   const sticky = $('[data-sticky-cta]');
   let registrationOpen = false;
   let atRegister = false;
-  let pastHero = false; // the hero has its own CTA; the bar would cover the facts strip there
+  let pastHero = false; // hidden at the very top; appears as soon as the visitor starts scrolling the hero
   const updateBar = () => { sticky.hidden = !registrationOpen || !pastHero || atRegister || !menu.hidden; };
-  new IntersectionObserver(([entry]) => {
-    pastHero = !entry.isIntersecting;
-    updateBar();
-  }).observe($('#top'));
+  const trackHeroScroll = () => {
+    const scrolled = window.scrollY > 40;
+    if (scrolled !== pastHero) { pastHero = scrolled; updateBar(); }
+  };
+  addEventListener('scroll', trackHeroScroll, { passive: true });
+  trackHeroScroll();
   document.addEventListener('bootcamp:loaded', ({ detail }) => {
     registrationOpen = detail?.registration?.status === 'open';
     // Only state what the API confirms: the closing date when one is set, otherwise just "open".
