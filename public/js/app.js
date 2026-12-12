@@ -43,7 +43,7 @@ function initNav() {
   // Bubbles after the menu's handler above, so the menu is closed (and the page unlocked) first.
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href="#register"], a[href="/#register"]');
-    const form = $('#register');
+    const form = $('#register-form');
     if (!link || !form || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     form.scrollIntoView({ behavior: 'instant', block: 'start' });
